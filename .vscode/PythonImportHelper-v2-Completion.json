@@ -1,0 +1,158 @@
+[
+    {
+        "label": "BaseModel",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "Field",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "Literal",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "bentoml",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "bentoml",
+        "description": "bentoml",
+        "detail": "bentoml",
+        "documentation": {}
+    },
+    {
+        "label": "joblib",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "joblib",
+        "description": "joblib",
+        "detail": "joblib",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "pandas",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pandas",
+        "description": "pandas",
+        "detail": "pandas",
+        "documentation": {}
+    },
+    {
+        "label": "numpy",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "numpy",
+        "description": "numpy",
+        "detail": "numpy",
+        "documentation": {}
+    },
+    {
+        "label": "EnergyInput",
+        "importPath": "schemas",
+        "description": "schemas",
+        "isExtraImport": true,
+        "detail": "schemas",
+        "documentation": {}
+    },
+    {
+        "label": "EnergyPredictionOutput",
+        "importPath": "schemas",
+        "description": "schemas",
+        "isExtraImport": true,
+        "detail": "schemas",
+        "documentation": {}
+    },
+    {
+        "label": "EnergyInput",
+        "kind": 6,
+        "importPath": "Momperousse_Dimitri_4_schemas_022026",
+        "description": "Momperousse_Dimitri_4_schemas_022026",
+        "peekOfCode": "class EnergyInput(BaseModel):\n    # numériques\n    PropertyGFATotal: float = Field(..., gt=1)\n    NumberofFloors: int = Field(..., ge=1)\n    PropertyGFAParking: float = Field(..., ge=0)\n    ParkingRatio: float = Field(..., ge=0, le=1)\n    YearBuilt: int = Field(..., ge=1800, le=2025)\n    NumberofBuildings: int = Field(..., ge=1)\n    # catégorielles\n    BuildingType: str",
+        "detail": "Momperousse_Dimitri_4_schemas_022026",
+        "documentation": {}
+    },
+    {
+        "label": "EnergyPredictionOutput",
+        "kind": 6,
+        "importPath": "Momperousse_Dimitri_4_schemas_022026",
+        "description": "Momperousse_Dimitri_4_schemas_022026",
+        "peekOfCode": "class EnergyPredictionOutput(BaseModel):\n    predicted_site_energy_use_kbtu: float\n    unit: Literal[\"kBtu\"]\n    message: str",
+        "detail": "Momperousse_Dimitri_4_schemas_022026",
+        "documentation": {}
+    },
+    {
+        "label": "MODEL_PATH",
+        "kind": 5,
+        "importPath": "Momperousse_Dimitri_5_save_model_022026",
+        "description": "Momperousse_Dimitri_5_save_model_022026",
+        "peekOfCode": "MODEL_PATH = Path(\n    r\"E:\\formation\\Data_Engineer_Bac_5\\Projet_6\\Mission\\Partie_1\\best_energy_model.pkl\"\n)\n# Chargement du modèle\nmodel = joblib.load(MODEL_PATH)\n# Sauvegarde dans BentoML\nbento_model = bentoml.sklearn.save_model(\n    name=\"energy_consumption_model\",\n    model=model,\n    metadata={",
+        "detail": "Momperousse_Dimitri_5_save_model_022026",
+        "documentation": {}
+    },
+    {
+        "label": "model",
+        "kind": 5,
+        "importPath": "Momperousse_Dimitri_5_save_model_022026",
+        "description": "Momperousse_Dimitri_5_save_model_022026",
+        "peekOfCode": "model = joblib.load(MODEL_PATH)\n# Sauvegarde dans BentoML\nbento_model = bentoml.sklearn.save_model(\n    name=\"energy_consumption_model\",\n    model=model,\n    metadata={\n        \"project\": \"Seattle Energy Consumption\",\n        \"target\": \"LogSiteEnergyUse\",\n        \"author\": \"Dimitri\",\n        \"model_type\": \"RandomForestRegressor\"",
+        "detail": "Momperousse_Dimitri_5_save_model_022026",
+        "documentation": {}
+    },
+    {
+        "label": "bento_model",
+        "kind": 5,
+        "importPath": "Momperousse_Dimitri_5_save_model_022026",
+        "description": "Momperousse_Dimitri_5_save_model_022026",
+        "peekOfCode": "bento_model = bentoml.sklearn.save_model(\n    name=\"energy_consumption_model\",\n    model=model,\n    metadata={\n        \"project\": \"Seattle Energy Consumption\",\n        \"target\": \"LogSiteEnergyUse\",\n        \"author\": \"Dimitri\",\n        \"model_type\": \"RandomForestRegressor\"\n    }\n)",
+        "detail": "Momperousse_Dimitri_5_save_model_022026",
+        "documentation": {}
+    },
+    {
+        "label": "EnergyConsumptionService",
+        "kind": 6,
+        "importPath": "Momperousse_Dimitri_5_service_v2_022026",
+        "description": "Momperousse_Dimitri_5_service_v2_022026",
+        "peekOfCode": "class EnergyConsumptionService:\n    @bentoml.api\n    def predict(self, input_data: EnergyInput) -> EnergyPredictionOutput:\n        \"\"\"\n        Prédit la consommation énergétique d'un bâtiment\n        \"\"\"\n        # DataFrame attendu par le pipeline API\n        data = pd.DataFrame([{\n            \"PropertyGFATotal\": input_data.PropertyGFATotal,\n            \"NumberofFloors\": input_data.NumberofFloors,",
+        "detail": "Momperousse_Dimitri_5_service_v2_022026",
+        "documentation": {}
+    },
+    {
+        "label": "model_ref",
+        "kind": 5,
+        "importPath": "Momperousse_Dimitri_5_service_v2_022026",
+        "description": "Momperousse_Dimitri_5_service_v2_022026",
+        "peekOfCode": "model_ref = bentoml.sklearn.get(\"energy_consumption_model_api:latest\")\nmodel = model_ref.load_model()\n@bentoml.service(name=\"energy_consumption_service\")\nclass EnergyConsumptionService:\n    @bentoml.api\n    def predict(self, input_data: EnergyInput) -> EnergyPredictionOutput:\n        \"\"\"\n        Prédit la consommation énergétique d'un bâtiment\n        \"\"\"\n        # DataFrame attendu par le pipeline API",
+        "detail": "Momperousse_Dimitri_5_service_v2_022026",
+        "documentation": {}
+    },
+    {
+        "label": "model",
+        "kind": 5,
+        "importPath": "Momperousse_Dimitri_5_service_v2_022026",
+        "description": "Momperousse_Dimitri_5_service_v2_022026",
+        "peekOfCode": "model = model_ref.load_model()\n@bentoml.service(name=\"energy_consumption_service\")\nclass EnergyConsumptionService:\n    @bentoml.api\n    def predict(self, input_data: EnergyInput) -> EnergyPredictionOutput:\n        \"\"\"\n        Prédit la consommation énergétique d'un bâtiment\n        \"\"\"\n        # DataFrame attendu par le pipeline API\n        data = pd.DataFrame([{",
+        "detail": "Momperousse_Dimitri_5_service_v2_022026",
+        "documentation": {}
+    }
+]

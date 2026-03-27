@@ -1,0 +1,19 @@
+service: service_v2:EnergyConsumptionService
+
+labels:
+  owner: dimitri
+  project: seattle-energy
+
+include:
+  - "*.py"
+
+models:
+  - energy_consumption_model_api:latest
+
+python:
+  packages:
+    - bentoml
+    - pandas
+    - numpy==1.26.4
+    - scikit-learn==1.6.1
+    - pydantic
